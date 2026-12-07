@@ -10,3 +10,5 @@ basemap
 basemap-data-hires
 rasterio
 geopandas
+scikit-learn
+prim==1.0.0
