@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -55,7 +55,7 @@
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
@@ -608,19 +608,6 @@
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
-
-<span class="ne">ModuleNotFoundError</span>: No module named 'numpy'
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="flow-magnitude-range">
@@ -706,7 +693,13 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/78757962ad4b536b081cb9e47e6aa3f3242f6c250ceea6736e40a9269b7fc602.png" src="../_images/78757962ad4b536b081cb9e47e6aa3f3242f6c250ceea6736e40a9269b7fc602.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_7242/2597634641.py:29: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+  h_grouper = Qh.index.dayofyear
+/tmp/ipykernel_7242/2597634641.py:30: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+  s_grouper = Qs.index.dayofyear
+</pre></div>
+</div>
+<img alt="../_images/1269161224c2800dc9252db64e0d17eced8051445271354770ab791f8e68409c.png" src="../_images/1269161224c2800dc9252db64e0d17eced8051445271354770ab791f8e68409c.png" />
 </div>
 </div>
 <p>This figure provides a lot of useful information about our synthetic ensemble:</p>
@@ -793,7 +786,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/d34252a16150560347fd57ec3a54aeb1b0d8f61c601f88ce6548d2bf1c36df6d.png" src="../_images/d34252a16150560347fd57ec3a54aeb1b0d8f61c601f88ce6548d2bf1c36df6d.png" />
+<img alt="../_images/751b746a2153168ef2f4d3b81db3a352b211aabe5a8d2bc21de09581efd1ae17.png" src="../_images/751b746a2153168ef2f4d3b81db3a352b211aabe5a8d2bc21de09581efd1ae17.png" />
 </div>
 </div>
 <p>Similar to the flow range plot above, we see that the synthetic ensemble is nicely enveloping the historic data; there are synthetic instances where the extreme flows in a particular year are more extreme than historic observations. However, the FDC of the total synthetic ensemble (if all synthetics were combined) is almost exactly equal to the total historic FDC.</p>
@@ -892,7 +885,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/9a192bed80275df004736133bb4f676820a4e71f2d7707a1667b8147ff1afb15.png" src="../_images/9a192bed80275df004736133bb4f676820a4e71f2d7707a1667b8147ff1afb15.png" />
+<img alt="../_images/2df1c55d0ec039c7743ea634d0967f3367ba82b9a54b792955c0c5660ac40538.png" src="../_images/2df1c55d0ec039c7743ea634d0967f3367ba82b9a54b792955c0c5660ac40538.png" />
 </div>
 </div>
 </section>
@@ -984,7 +977,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/eb8c399aed255bb817699e425f9d2f98893cd216aad15c6a2edebf9d666a4516.png" src="../_images/eb8c399aed255bb817699e425f9d2f98893cd216aad15c6a2edebf9d666a4516.png" />
+<img alt="../_images/712921920e78198a66ca33d5b5ea0b6b3f282680e3113741d09b0dc3bd032915.png" src="../_images/712921920e78198a66ca33d5b5ea0b6b3f282680e3113741d09b0dc3bd032915.png" />
 </div>
 </div>
 </section>
@@ -1004,16 +997,16 @@
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "python"
+            mode: ".venv"
         },
         kernelOptions: {
-            name: "python3",
+            name: ".venv",
             path: "./FigureLibrary"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'python3'</script>
+    <script>kernelName = '.venv'</script>
 
                 </article>
               

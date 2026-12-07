@@ -7,7 +7,7 @@ Traceback (most recent call last):
   File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
     return loop.run_until_complete(inner)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.14/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
   File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
@@ -18,28 +18,137 @@ Traceback (most recent call last):
     raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
 nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
 ------------------
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib import colormaps, cm
-from matplotlib.collections import PatchCollection
-from matplotlib.patches import Rectangle
-from matplotlib.lines import Line2D
-from pandas.plotting import parallel_coordinates
-
-figsize = (11,6)
-fontsize = 14
-fig_dir = 'temp_figs/'
+### basic parallel axis plot
+custom_parallel_coordinates(objs, columns_axes=objs.columns, axis_labels = axis_labels, 
+                            color_by_continuous=0, zorder_by=0, ideal_direction='top',
+                            alpha_base = 0.8, lw_base=1.5, fontsize=fontsize, figsize=figsize,
+                            minmaxs=['max','max','max','max','min'], 
+                            colorbar_ticks_continuous=range(2,25,4),
+                            save_fig_filename = f'{fig_dir}/paraxis1.png')
 ------------------
 
 
 [31m---------------------------------------------------------------------------[39m
-[31mModuleNotFoundError[39m                       Traceback (most recent call last)
-[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 1[39m
-[32m----> [39m[32m1[39m [38;5;28;01mimport[39;00m pandas [38;5;28;01mas[39;00m pd
-[32m      2[39m [38;5;28;01mimport[39;00m numpy [38;5;28;01mas[39;00m np
-[32m      3[39m [38;5;28;01mimport[39;00m matplotlib.pyplot [38;5;28;01mas[39;00m plt
-[32m      4[39m [38;5;28;01mfrom[39;00m matplotlib [38;5;28;01mimport[39;00m colormaps, cm
+[31mLossySetitemError[39m                         Traceback (most recent call last)
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/indexing.py:2860[39m, in [36m_iLocIndexer._setitem_single_column[39m[34m(self, loc, value, plane_indexer)[39m
+[32m   2859[39m [38;5;28;01mtry[39;00m:
+[32m-> [39m[32m2860[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mobj[39;49m[30;43m.[39;49m[30;43m_mgr[39;49m[30;43m.[39;49m[30;43mcolumn_setitem[39;49m[30;43m([39;49m
+[32m   2861[39m [30;43m        [39;49m[30;43mloc[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mplane_indexer[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minplace_only[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m
+[32m   2862[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m   2863[39m [38;5;28;01mexcept[39;00m ([38;5;167;01mValueError[39;00m, [38;5;167;01mTypeError[39;00m, LossySetitemError) [38;5;28;01mas[39;00m exc:
+[32m   2864[39m     [38;5;66;03m# If we're setting an entire column and we can't do it inplace,[39;00m
+[32m   2865[39m     [38;5;66;03m#  then we can use value's dtype (or inferred dtype)[39;00m
+[32m   2866[39m     [38;5;66;03m#  instead of object[39;00m
 
-[31mModuleNotFoundError[39m: No module named 'pandas'
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/internals/managers.py:1566[39m, in [36mBlockManager.column_setitem[39m[34m(self, loc, idx, value, inplace_only)[39m
+[32m   1565[39m [38;5;28;01mif[39;00m inplace_only:
+[32m-> [39m[32m1566[39m     [30;43mcol_mgr[39;49m[30;43m.[39;49m[30;43msetitem_inplace[39;49m[30;43m([39;49m[30;43midx[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m)[39;49m
+[32m   1567[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/internals/managers.py:2278[39m, in [36mSingleBlockManager.setitem_inplace[39m[34m(self, indexer, value)[39m
+[32m   2275[39m [38;5;28;01mif[39;00m [38;5;28misinstance[39m(arr, np.ndarray):
+[32m   2276[39m     [38;5;66;03m# Note: checking for ndarray instead of np.dtype means we exclude[39;00m
+[32m   2277[39m     [38;5;66;03m#  dt64/td64, which do their own validation.[39;00m
+[32m-> [39m[32m2278[39m     value = [30;43mnp_can_hold_element[39;49m[30;43m([39;49m[30;43marr[39;49m[30;43m.[39;49m[30;43mdtype[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m)[39;49m
+[32m   2280[39m [38;5;28;01mif[39;00m [38;5;28misinstance[39m(value, np.ndarray) [38;5;129;01mand[39;00m value.ndim == [32m1[39m [38;5;129;01mand[39;00m [38;5;28mlen[39m(value) == [32m1[39m:
+[32m   2281[39m     [38;5;66;03m# NumPy 1.25 deprecation: https://github.com/numpy/numpy/pull/10615[39;00m
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/dtypes/cast.py:1773[39m, in [36mnp_can_hold_element[39m[34m(dtype, element)[39m
+[32m   1772[39m     [38;5;66;03m# Anything other than integer we cannot hold[39;00m
+[32m-> [39m[32m1773[39m     [38;5;28;01mraise[39;00m LossySetitemError
+[32m   1774[39m [38;5;28;01mif[39;00m (
+[32m   1775[39m     dtype.kind == [33m"[39m[33mu[39m[33m"[39m
+[32m   1776[39m     [38;5;129;01mand[39;00m [38;5;28misinstance[39m(element, np.ndarray)
+[32m   1777[39m     [38;5;129;01mand[39;00m element.dtype.kind == [33m"[39m[33mi[39m[33m"[39m
+[32m   1778[39m ):
+[32m   1779[39m     [38;5;66;03m# see test_where_uint64[39;00m
+
+[31mLossySetitemError[39m: 
+
+The above exception was the direct cause of the following exception:
+
+[31mTypeError[39m                                 Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 2[39m
+[32m      1[39m [38;5;66;03m### basic parallel axis plot[39;00m
+[32m----> [39m[32m2[39m custom_parallel_coordinates(objs, columns_axes=objs.columns, axis_labels = axis_labels, 
+[32m      3[39m                             color_by_continuous=[32m0[39m, zorder_by=[32m0[39m, ideal_direction=[33m'top'[39m,
+[32m      4[39m                             alpha_base = [32m0.8[39m, lw_base=[32m1.5[39m, fontsize=fontsize, figsize=figsize,
+[32m      5[39m                             minmaxs=[[33m'max'[39m,[33m'max'[39m,[33m'max'[39m,[33m'max'[39m,[33m'min'[39m],
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 28[39m, in [36mcustom_parallel_coordinates[39m[34m(objs, columns_axes, axis_labels, ideal_direction, minmaxs, color_by_continuous, color_palette_continuous, color_by_categorical, color_palette_categorical, colorbar_ticks_continuous, color_dict_categorical, zorder_by, zorder_num_classes, zorder_direction, alpha_base, brushing_dict, alpha_brush, lw_base, fontsize, figsize, save_fig_filename)[39m
+[32m     24[39m     [38;5;66;03m### create figure[39;00m
+[32m     25[39m     fig,ax = plt.subplots([32m1[39m,[32m1[39m,figsize=figsize, gridspec_kw={[33m'hspace'[39m:[32m0.1[39m, [33m'wspace'[39m:[32m0.1[39m})
+[32m     26[39m 
+[32m     27[39m     [38;5;66;03m### reorganize & normalize objective data[39;00m
+[32m---> [39m[32m28[39m     objs_reorg, tops, bottoms = reorganize_objs(objs, columns_axes, ideal_direction, minmaxs)
+[32m     29[39m 
+[32m     30[39m     [38;5;66;03m### apply any brushing criteria[39;00m
+[32m     31[39m     [38;5;28;01mif[39;00m brushing_dict [38;5;28;01mis[39;00m [38;5;28;01mnot[39;00m [38;5;28;01mNone[39;00m:
+
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 29[39m, in [36mreorganize_objs[39m[34m(objs, columns_axes, ideal_direction, minmaxs)[39m
+[32m     25[39m         tops = objs_reorg.max(axis=[32m0[39m)
+[32m     26[39m         bottoms = objs_reorg.min(axis=[32m0[39m)
+[32m     27[39m         [38;5;28;01mfor[39;00m i, minmax [38;5;28;01min[39;00m enumerate(minmaxs):
+[32m     28[39m             [38;5;28;01mif[39;00m minmax == [33m'max'[39m:
+[32m---> [39m[32m29[39m                 objs_reorg.iloc[:, i] = (objs_reorg.iloc[:, i] - objs_reorg.iloc[:, i].min(axis=[32m0[39m)) / \
+[32m     30[39m                                         (objs_reorg.iloc[:, i].max(axis=[32m0[39m) - objs_reorg.iloc[:, i].min(axis=[32m0[39m))
+[32m     31[39m             [38;5;28;01melse[39;00m:
+[32m     32[39m                 bottoms[i], tops[i] = tops[i], bottoms[i]
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/indexing.py:1010[39m, in [36m_LocationIndexer.__setitem__[39m[34m(self, key, value)[39m
+[32m   1005[39m     orig_columns = [38;5;28mself[39m.obj.columns
+[32m   1007[39m iloc: _iLocIndexer = (
+[32m   1008[39m     cast([33m"[39m[33m_iLocIndexer[39m[33m"[39m, [38;5;28mself[39m) [38;5;28;01mif[39;00m [38;5;28mself[39m.name == [33m"[39m[33miloc[39m[33m"[39m [38;5;28;01melse[39;00m [38;5;28mself[39m.obj.iloc
+[32m   1009[39m )
+[32m-> [39m[32m1010[39m [30;43miloc[39;49m[30;43m.[39;49m[30;43m_setitem_with_indexer[39;49m[30;43m([39;49m[30;43mindexer[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mname[39;49m[30;43m)[39;49m
+[32m   1012[39m [38;5;28;01mif[39;00m [38;5;28mself[39m.obj.shape[[32m0[39m] != orig_nrows:
+[32m   1013[39m     [38;5;28mself[39m._post_expansion_casting(orig_dtype_info, orig_columns)
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/indexing.py:2651[39m, in [36m_iLocIndexer._setitem_with_indexer[39m[34m(self, indexer, value, name)[39m
+[32m   2648[39m [38;5;66;03m# align and set the values[39;00m
+[32m   2649[39m [38;5;28;01mif[39;00m take_split_path:
+[32m   2650[39m     [38;5;66;03m# We have to operate column-wise[39;00m
+[32m-> [39m[32m2651[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_setitem_with_indexer_split_path[39;49m[30;43m([39;49m[30;43mindexer[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mname[39;49m[30;43m)[39;49m
+[32m   2652[39m [38;5;28;01melse[39;00m:
+[32m   2653[39m     [38;5;28mself[39m._setitem_single_block(indexer, value, name)
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/indexing.py:2693[39m, in [36m_iLocIndexer._setitem_with_indexer_split_path[39m[34m(self, indexer, value, name)[39m
+[32m   2689[39m     [38;5;28mself[39m._setitem_with_indexer_2d_value(indexer, value)
+[32m   2691[39m [38;5;28;01melif[39;00m [38;5;28mlen[39m(ilocs) == [32m1[39m [38;5;129;01mand[39;00m lplane_indexer == [38;5;28mlen[39m(value) [38;5;129;01mand[39;00m [38;5;129;01mnot[39;00m is_scalar(pi):
+[32m   2692[39m     [38;5;66;03m# We are setting multiple rows in a single column.[39;00m
+[32m-> [39m[32m2693[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_setitem_single_column[39;49m[30;43m([39;49m[30;43milocs[39;49m[30;43m[[39;49m[30;43m0[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mvalue[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpi[39;49m[30;43m)[39;49m
+[32m   2695[39m [38;5;28;01melif[39;00m [38;5;28mself[39m._is_scalar_access(indexer) [38;5;129;01mand[39;00m is_object_dtype(
+[32m   2696[39m     [38;5;28mself[39m.obj.dtypes._values[ilocs[[32m0[39m]]
+[32m   2697[39m ):
+[32m   2698[39m     [38;5;66;03m# We are setting nested data into a single cell,[39;00m
+[32m   2699[39m     [38;5;66;03m# only possible for object dtype. Bypasses length checks.[39;00m
+[32m   2700[39m     [38;5;28mself[39m._setitem_single_column(ilocs[[32m0[39m], value, pi)
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/pandas/core/indexing.py:2879[39m, in [36m_iLocIndexer._setitem_single_column[39m[34m(self, loc, value, plane_indexer)[39m
+[32m   2867[39m         dtype = [38;5;28mself[39m.obj.dtypes.iloc[loc]
+[32m   2868[39m         [38;5;28;01mif[39;00m dtype [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m (np.void, [38;5;28mobject[39m) [38;5;129;01mand[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m.obj.empty:
+[32m   2869[39m             [38;5;66;03m# - Exclude np.void, as that is a special case for expansion.[39;00m
+[32m   2870[39m             [38;5;66;03m#   We want to raise for[39;00m
+[32m   (...)[39m[32m   2877[39m             [38;5;66;03m# - Exclude empty initial object with enlargement,[39;00m
+[32m   2878[39m             [38;5;66;03m#   as then there's nothing to be inconsistent with.[39;00m
+[32m-> [39m[32m2879[39m             [38;5;28;01mraise[39;00m [38;5;167;01mTypeError[39;00m(
+[32m   2880[39m                 [33mf[39m[33m"[39m[33mInvalid value [39m[33m'[39m[38;5;132;01m{[39;00mvalue[38;5;132;01m}[39;00m[33m'[39m[33m for dtype [39m[33m'[39m[38;5;132;01m{[39;00mdtype[38;5;132;01m}[39;00m[33m'[39m[33m"[39m
+[32m   2881[39m             ) [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01mexc[39;00m
+[32m   2882[39m         [38;5;28mself[39m.obj.isetitem(loc, value)
+[32m   2883[39m [38;5;28;01melse[39;00m:
+[32m   2884[39m     [38;5;66;03m# set value into the column (first attempting to operate inplace, then[39;00m
+[32m   2885[39m     [38;5;66;03m#  falling back to casting if necessary)[39;00m
+
+[31mTypeError[39m: Invalid value '0      0.045455
+1      0.545455
+2      0.636364
+3      0.681818
+4      0.454545
+         ...   
+369    0.272727
+370    0.318182
+371    0.409091
+372    0.409091
+373    0.181818
+Name: n_p, Length: 374, dtype: float64' for dtype 'int64'
 

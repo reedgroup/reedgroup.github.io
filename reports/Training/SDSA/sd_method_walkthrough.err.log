@@ -1,0 +1,80 @@
+Traceback (most recent call last):
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/runner/.virtualenvs/.venv/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+# Each row represents one SOW; each column represents a parameter.
+# Loads in the six uncertain parameters for each SOW.
+import numpy as np
+names = ["b", "q", "mu", "sigma", "delta", "lake0"]
+lower = np.array([0.10, 2.0, 0.01, 0.001, 0.93, 0.0])
+upper = np.array([0.45, 4.5, 0.05, 0.005, 0.99, 0.3])
+
+sows = np.loadtxt(root / "LHsamples.txt")
+X = pd.DataFrame(sows, columns=names)
+n_sows = len(X)
+X.describe().loc[["min", "max"]].round(3)
+
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mFileNotFoundError[39m                         Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 8[39m
+[32m      4[39m names = [[33m"b"[39m, [33m"q"[39m, [33m"mu"[39m, [33m"sigma"[39m, [33m"delta"[39m, [33m"lake0"[39m]
+[32m      5[39m lower = np.array([[32m0.10[39m, [32m2.0[39m, [32m0.01[39m, [32m0.001[39m, [32m0.93[39m, [32m0.0[39m])
+[32m      6[39m upper = np.array([[32m0.45[39m, [32m4.5[39m, [32m0.05[39m, [32m0.005[39m, [32m0.99[39m, [32m0.3[39m])
+[32m      7[39m 
+[32m----> [39m[32m8[39m sows = np.loadtxt(root / [33m"LHsamples.txt"[39m)
+[32m      9[39m X = pd.DataFrame(sows, columns=names)
+[32m     10[39m n_sows = len(X)
+[32m     11[39m X.describe().loc[[[33m"min"[39m, [33m"max"[39m]].round([32m3[39m)
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:1397[39m, in [36mloadtxt[39m[34m(fname, dtype, comments, delimiter, converters, skiprows, usecols, unpack, ndmin, encoding, max_rows, quotechar, like)[39m
+[32m   1394[39m [38;5;28;01mif[39;00m [38;5;28misinstance[39m(delimiter, [38;5;28mbytes[39m):
+[32m   1395[39m     delimiter = delimiter.decode([33m'[39m[33mlatin1[39m[33m'[39m)
+[32m-> [39m[32m1397[39m arr = [30;43m_read[39;49m[30;43m([39;49m[30;43mfname[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mdtype[39;49m[30;43m=[39;49m[30;43mdtype[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcomment[39;49m[30;43m=[39;49m[30;43mcomment[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mdelimiter[39;49m[30;43m=[39;49m[30;43mdelimiter[39;49m[30;43m,[39;49m
+[32m   1398[39m [30;43m            [39;49m[30;43mconverters[39;49m[30;43m=[39;49m[30;43mconverters[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mskiplines[39;49m[30;43m=[39;49m[30;43mskiprows[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43musecols[39;49m[30;43m=[39;49m[30;43musecols[39;49m[30;43m,[39;49m
+[32m   1399[39m [30;43m            [39;49m[30;43munpack[39;49m[30;43m=[39;49m[30;43munpack[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mndmin[39;49m[30;43m=[39;49m[30;43mndmin[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mencoding[39;49m[30;43m=[39;49m[30;43mencoding[39;49m[30;43m,[39;49m
+[32m   1400[39m [30;43m            [39;49m[30;43mmax_rows[39;49m[30;43m=[39;49m[30;43mmax_rows[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mquote[39;49m[30;43m=[39;49m[30;43mquotechar[39;49m[30;43m)[39;49m
+[32m   1402[39m [38;5;28;01mreturn[39;00m arr
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:1024[39m, in [36m_read[39m[34m(fname, delimiter, comment, quote, imaginary_unit, usecols, skiplines, max_rows, converters, ndmin, unpack, dtype, encoding)[39m
+[32m   1022[39m     fname = os.fspath(fname)
+[32m   1023[39m [38;5;28;01mif[39;00m [38;5;28misinstance[39m(fname, [38;5;28mstr[39m):
+[32m-> [39m[32m1024[39m     fh = [30;43mnp[39;49m[30;43m.[39;49m[30;43mlib[39;49m[30;43m.[39;49m[30;43m_datasource[39;49m[30;43m.[39;49m[30;43mopen[39;49m[30;43m([39;49m[30;43mfname[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m'[39;49m[30;43mrt[39;49m[30;43m'[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mencoding[39;49m[30;43m=[39;49m[30;43mencoding[39;49m[30;43m)[39;49m
+[32m   1025[39m     [38;5;28;01mif[39;00m encoding [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m:
+[32m   1026[39m         encoding = [38;5;28mgetattr[39m(fh, [33m'[39m[33mencoding[39m[33m'[39m, [33m'[39m[33mlatin1[39m[33m'[39m)
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/numpy/lib/_datasource.py:192[39m, in [36mopen[39m[34m(path, mode, destpath, encoding, newline)[39m
+[32m    155[39m [38;5;250m[39m[33;03m"""[39;00m
+[32m    156[39m [33;03mOpen `path` with `mode` and return the file object.[39;00m
+[32m    157[39m 
+[32m   (...)[39m[32m    188[39m 
+[32m    189[39m [33;03m"""[39;00m
+[32m    191[39m ds = DataSource(destpath)
+[32m--> [39m[32m192[39m [38;5;28;01mreturn[39;00m [30;43mds[39;49m[30;43m.[39;49m[30;43mopen[39;49m[30;43m([39;49m[30;43mpath[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mmode[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mencoding[39;49m[30;43m=[39;49m[30;43mencoding[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mnewline[39;49m[30;43m=[39;49m[30;43mnewline[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/.virtualenvs/.venv/lib/python3.11/site-packages/numpy/lib/_datasource.py:529[39m, in [36mDataSource.open[39m[34m(self, path, mode, encoding, newline)[39m
+[32m    526[39m     [38;5;28;01mreturn[39;00m _file_openers[ext](found, mode=mode,
+[32m    527[39m                               encoding=encoding, newline=newline)
+[32m    528[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m529[39m     [38;5;28;01mraise[39;00m [38;5;167;01mFileNotFoundError[39;00m([33mf[39m[33m"[39m[38;5;132;01m{[39;00mpath[38;5;132;01m}[39;00m[33m not found.[39m[33m"[39m)
+
+[31mFileNotFoundError[39m: /home/runner/work/reedgroup.github.io/reedgroup.github.io/docs/Training/SDSA/data/LHsamples.txt not found.
+
