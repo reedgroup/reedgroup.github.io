@@ -587,7 +587,7 @@
 under which a policy succeeds or fails. It works by running the policy in many
 states of the world (SOWs) and finding the input ranges
 that separate successful outcomes from failed ones.</p>
-<p>We will explorethree common SD methods applied to the shallow lake problem:</p>
+<p>We will explore three common SD methods applied to the shallow lake problem:</p>
 <ol class="arabic simple">
 <li><p><strong>PRIM</strong> (Patient Rule Induction Method): finds boxes in the
 uncertainty space that have a high density of failures</p></li>
@@ -652,7 +652,7 @@ failure.</p></li>
 </section>
 <section id="required-data">
 <h2>Required data<a class="headerlink" href="#required-data" title="Link to this heading">#</a></h2>
-<p>Download this .ipynb file. The notebook downloads the three data files it needs from the Lake Problem DPS repository into a <code class="docutils literal notranslate"><span class="pre">data/</span></code> folder automatically (see the “Download the data” cell below the imports).</p>
+<p>Download this .ipynb file. The notebook downloads the three data files it needs from the Lake Problem DPS repository into a <code class="docutils literal notranslate"><span class="pre">data/</span></code> folder automatically (see the “Download the data” cell below the imports). If this does not work, you can also download the files <a class="reference external" href="https://github.com/julianneq/Lake_Problem_DPS">directly from the repository.</a></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>File</p></th>
@@ -1299,15 +1299,19 @@ across the splits.</p>
 <p>PRIM and CART show whether a SOW is inside or outside the box. Instead,
 <strong>Logistic regression</strong> models the <strong>probability of success</strong> as a
 smooth function of the inputs. It fits</p>
-<p>$$\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k$$</p>
-<p>where $p$ is the probability of success and the left side is the log-odds.
-Solving for $p$ gives the S-shaped sigmoid curve:</p>
-<p>$$p = \frac{1}{1 + e^{-(\beta_0 + \sum_i \beta_i x_i)}}$$</p>
+<p>$$
+\log\left(\frac{p}{1-p}\right) = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k
+$$</p>
+<p>where p is the probability of success and the left side is the log-odds.
+Solving for p gives the S-shaped sigmoid curve:</p>
+<p>$$
+p = \frac{1}{1 + e^{-(\beta_0 + \sum_i \beta_i x_i)}}
+$$</p>
 <p>Figure 1 of Quinn, J. D., Reed, P. M., &amp; Keller, K. (2017) shows a sigmoid curve.</p>
-<p>The sigmoid is nonlinear in $p$,
-but the model is <strong>linear in the log-odds</strong>, so the contour lines will appear straight. A contour of constant $p$ is a
+<p>The sigmoid is nonlinear in p,
+but the model is <strong>linear in the log-odds</strong>, so the contour lines will appear straight. A contour of constant p is a
 straight line in the plane of the two plotted inputs. The spacing between the lines shows the sigmoid: lines are tightly packed
-where $p$ changes fast (near 0.5) and are more spread out near 0 and 1.</p>
+where p changes fast (near 0.5) and are more spread out near 0 and 1.</p>
 <p>Since the inputs are normalized to the range 0 to 1, we can compare the coefficients to see which inputs matter the most:</p>
 <ul class="simple">
 <li><p>Positive coefficient: raising that input increases the chance of success</p></li>
@@ -1610,7 +1614,6 @@ pairs by changing the two names above, for example <code class="docutils literal
 <span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
 <span class="n">summary</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="c1"># </span>
-<span class="c1"># **How to Pick the Best Method**</span>
 </pre></div>
 </div>
 </div>
@@ -1672,6 +1675,7 @@ pairs by changing the two names above, for example <code class="docutils literal
 </table>
 </div></div></div>
 </div>
+<p><strong>How to Pick the Best Method</strong></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Question</p></th>
@@ -1724,20 +1728,17 @@ Compare the inputs that drive failure for the two policies.</p></li>
 <section id="reading-list">
 <h2>Reading List<a class="headerlink" href="#reading-list" title="Link to this heading">#</a></h2>
 <p>[1] Lempert, R. J., Bryant, B. P., &amp; Bankes, S. C. (2008). Comparing algorithms for scenario discovery.
-RAND Corporation. https://www.rand.org/pubs/working_papers/WR557.html.
-[2] Quinn, J. D., Reed, P. M., &amp; Keller, K. (2017). Direct policy search for robust multi-objective management of deeply uncertain socio-ecological tipping points.
-Environmental Modelling &amp; Software, 92, 125–141. https://doi.org/10.1016/j.envsoft.2017.02.017
-[3] Quinn, J. D., Reed, P. M., Giuliani, M., Castelletti, A., Oyler, J. W., &amp; Nicholas, R. E. (2018).
+RAND Corporation. https://www.rand.org/pubs/working_papers/WR557.html.</p>
+<p>[2] Quinn, J. D., Reed, P. M., &amp; Keller, K. (2017). Direct policy search for robust multi-objective management of deeply uncertain socio-ecological tipping points.
+Environmental Modelling &amp; Software, 92, 125–141. https://doi.org/10.1016/j.envsoft.2017.02.017</p>
+<p>[3] Quinn, J. D., Reed, P. M., Giuliani, M., Castelletti, A., Oyler, J. W., &amp; Nicholas, R. E. (2018).
 Exploring how changing monsoonal dynamics and human pressures challenge multireservoir management for flood protection, hydropower production, and agricultural water supply.
 Water Resources Research, 54, 4638–4662. https://doi.org/10.1029/2018WR022743</p>
 </section>
 <section id="adapted-codes">
 <h2>Adapted Codes<a class="headerlink" href="#adapted-codes" title="Link to this heading">#</a></h2>
 <p>The data (<code class="docutils literal notranslate"><span class="pre">LHsamples.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">DPSrobustness.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">DPSobjs_43.txt</span></code>) come from the
-Lake Problem DPS repository of Quinn et al. (2017): (https://github.com/julianneq/Lake_Problem_DPS). The PRIM, CART, and logistic
-regression examples are adapted from the Rhodium <code class="docutils literal notranslate"><span class="pre">example.py</span></code> (Project
-Platypus): (https://github.com/Project-Platypus/Rhodium/blob/master/examples/Basic/example.py) and the Lake Problem DPS code. The logistic regression contour
-plotting is adapted from the <code class="docutils literal notranslate"><span class="pre">make_logisticRegression.py</span></code> script modified by Lillian Lau.</p>
+Lake Problem DPS repository of Quinn et al. (2017): (https://github.com/julianneq/Lake_Problem_DPS). The PRIM, CART, and logistic regression examples are adapted from the Rhodium <code class="docutils literal notranslate"><span class="pre">example.py</span></code> (Project Platypus): (https://github.com/Project-Platypus/Rhodium/blob/master/examples/Basic/example.py) and the Lake Problem DPS code. The logistic regression contour plotting is adapted from the <code class="docutils literal notranslate"><span class="pre">make_logisticRegression.py</span></code> script modified by Lillian Lau.</p>
 </section>
 <section id="disclosure">
 <h2>Disclosure<a class="headerlink" href="#disclosure" title="Link to this heading">#</a></h2>
