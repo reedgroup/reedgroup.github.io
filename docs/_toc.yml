@@ -59,7 +59,7 @@ parts:
       - file: Training/intro_to_sensitivity_analysis.md
       - file: Training/SDSA/timevaryingSAtraining.md
       - file: Training/SDSA/intro_to_scenario_discovery.md
-      - file: Training/SDSA/scenario_discovery.ipynb
+      - file: Training/SDSA/sd_method_walkthrough.ipynb
     - file: Training/SyntheticDataGeneration.md 
       sections:
       - file: Training/SyntheticDataGeneration/SyntheticStreamflowGeneration.md
