@@ -22,6 +22,8 @@ bibtex_bibfiles:
 parse:
   myst_enable_extensions:
   - html_admonitions
+  - dollarmath   # render $...$ and $$...$$ as math
+  - amsmath      # render \begin{align} etc. environments
 
 # Information about where the book exists on the web
 repository:
