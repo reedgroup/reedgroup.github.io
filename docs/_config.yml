@@ -21,7 +21,7 @@ bibtex_bibfiles:
 
 parse:
   myst_enable_extensions:
-  - html_admonitions
+  - html_admonition
   - dollarmath   # render $...$ and $$...$$ as math
   - amsmath      # render \begin{align} etc. environments
 
