@@ -60,6 +60,8 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'Contributing/nbExample';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -539,7 +541,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="jupyter-notebook-example">
+  <section class="tex2jax_ignore mathjax_ignore" id="jupyter-notebook-example">
 <h1>Jupyter notebook example<a class="headerlink" href="#jupyter-notebook-example" title="Link to this heading">#</a></h1>
 <p>Here is an example page built with Jupyter Notebooks</p>
 <section id="subsection-1">
@@ -549,8 +551,9 @@
 <section id="subsection-2">
 <h2>Subsection 2<a class="headerlink" href="#subsection-2" title="Link to this heading">#</a></h2>
 <p>Here is another subsection.</p>
-<p>Here is some $m^at_h$</p>
-<p>$$e^{i\pi} = -1$$</p>
+<p>Here is some <span class="math notranslate nohighlight">\(m^at_h\)</span></p>
+<div class="math notranslate nohighlight">
+\[e^{i\pi} = -1\]</div>
 <p>And here comes some code!</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -564,10 +567,18 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.PathCollection at 0x7948c2669b50&gt;
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1">### python is the default for code cells, since we are running a Python3 kernel. This could be changed though.</span>
+<span class="ne">----&gt; </span><span class="mi">2</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> 
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="n">xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="mi">1000</span><span class="p">)</span>
+
+<span class="ne">ModuleNotFoundError</span>: No module named 'numpy'
 </pre></div>
 </div>
-<img alt="../_images/a36b008d1857085987332d597b3041d9ab39b5d9672f1ddd9d96eff14f6fe1ac.png" src="../_images/a36b008d1857085987332d597b3041d9ab39b5d9672f1ddd9d96eff14f6fe1ac.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -580,7 +591,7 @@ pwd
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/runner/work/reedgroup.github.io/reedgroup.github.io/docs/Contributing
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/alh/PycharmProjects/reedgroup.github.io/docs/Section1
 </pre></div>
 </div>
 </div>
@@ -605,6 +616,12 @@ pwd
 <span class="c1">#     facet_zoom(x = Species == "versicolor")</span>
 </pre></div>
 </div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R[write to console]: Loading required package: ggplot2
+</pre></div>
+</div>
+<img alt="../_images/0fd57a606b6df51e376e38211d80e1479237b11b723006adc6a1b477d3349c8b.png" src="../_images/0fd57a606b6df51e376e38211d80e1479237b11b723006adc6a1b477d3349c8b.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -642,16 +659,16 @@ pwd
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: ".venv"
+            mode: "python"
         },
         kernelOptions: {
-            name: ".venv",
+            name: "python3",
             path: "./Contributing"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = '.venv'</script>
+    <script>kernelName = 'python3'</script>
 
                 </article>
               
