@@ -61,13 +61,15 @@ for name, repo_path in FILES.items():
 
 [31m---------------------------------------------------------------------------[39m
 [31mModuleNotFoundError[39m                       Traceback (most recent call last)
-[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 3[39m
-[32m      1[39m [38;5;28;01mfrom[39;00m pathlib [38;5;28;01mimport[39;00m Path
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 6[39m
 [32m      2[39m 
-[32m----> [39m[32m3[39m [38;5;28;01mimport[39;00m matplotlib [38;5;28;01mas[39;00m mpl
+[32m      3[39m [38;5;28;01mimport[39;00m matplotlib [38;5;28;01mas[39;00m mpl
 [32m      4[39m [38;5;28;01mimport[39;00m matplotlib.pyplot [38;5;28;01mas[39;00m plt
 [32m      5[39m [38;5;28;01mimport[39;00m numpy [38;5;28;01mas[39;00m np
-[32m      6[39m [38;5;28;01mimport[39;00m pandas [38;5;28;01mas[39;00m pd
+[32m----> [39m[32m6[39m [38;5;28;01mimport[39;00m pandas [38;5;28;01mas[39;00m pd
+[32m      7[39m [38;5;28;01mimport[39;00m prim  [38;5;66;03m# PRIM implementation: python -m pip install prim==1.0.0[39;00m
+[32m      8[39m [38;5;28;01mimport[39;00m seaborn [38;5;28;01mas[39;00m sns
+[32m      9[39m [38;5;28;01mimport[39;00m statsmodels.api [38;5;28;01mas[39;00m sm
 
-[31mModuleNotFoundError[39m: No module named 'matplotlib'
+[31mModuleNotFoundError[39m: No module named 'pandas'
 
