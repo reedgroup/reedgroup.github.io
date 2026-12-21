@@ -5,7 +5,8 @@ import json
 import sys
 
 venv_name = sys.argv[1]
-nbpaths = glob.glob('*.ipynb') + glob.glob('*/*.ipynb') + glob.glob('*/*/*.ipynb')
+### search recursively so notebooks at any depth (e.g. docs/Training/SDSA/) are included; skip build output
+nbpaths = [p for p in glob.glob('**/*.ipynb', recursive=True) if '_build' not in p and '.ipynb_checkpoints' not in p]
 
 for nbpath in nbpaths:
     ### load jupyter notebook into dict based on its json format

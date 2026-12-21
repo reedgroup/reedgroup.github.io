@@ -46,16 +46,17 @@ jobs:
     - name: Install jupyter-books
       run: pip install "jupyter-book<2"
 
-    # install python dependencies - only if [ipynb] triggered and environment out of date
+    # install python dependencies on every build: jupyter-book (execute_notebooks: auto) re-executes any
+    # notebook with missing outputs, so packages like pandas must always be available, not only on [ipynb] commits.
+    # This is fast when the cached virtualenv is already up to date.
     - name: Install python dependencies
       run: pip install -r docs/requirements_py.txt
-      if: "contains(github.event.head_commit.message, '[ipynb]')" #&& (steps.cache-virtualenv.outputs.cache-hit != 'true')
 
-    # update kernel of all jupyter notebooks to .venv to match GH action environment - only if [ipynb] triggered
-    - name: Update Jupyter Notebook kernels 
-      run: python .github/workflows/update_jupyter_kernels.py .venv |
-          python -m ipykernel install --user --name=.venv
-      if: "contains(github.event.head_commit.message, '[ipynb]')"
+    # update kernel of all jupyter notebooks to .venv to match GH action environment
+    - name: Update Jupyter Notebook kernels
+      run: |
+        python .github/workflows/update_jupyter_kernels.py .venv
+        python -m ipykernel install --user --name=.venv
 
     # install R - only if [ipynb] triggered
     - name: Install R
