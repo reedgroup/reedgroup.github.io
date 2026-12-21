@@ -10,11 +10,12 @@ nbpaths = [p for p in glob.glob('**/*.ipynb', recursive=True) if '_build' not in
 
 for nbpath in nbpaths:
     ### load jupyter notebook into dict based on its json format
-    with open(nbpath) as f:
+    with open(nbpath, encoding='utf-8') as f:
         nbdict = json.load(f)
-    ### update kernel metadata
-    nbdict['metadata']['kernelspec']['display_name'] = venv_name
-    nbdict['metadata']['kernelspec']['name'] = venv_name
+    ### update kernel metadata (some notebooks have no kernelspec saved, so create one if missing)
+    kernelspec = nbdict.setdefault('metadata', {}).setdefault('kernelspec', {'language': 'python'})
+    kernelspec['display_name'] = venv_name
+    kernelspec['name'] = venv_name
     ### write updated dict to json/ipynb
-    with open(nbpath, 'w') as f:
+    with open(nbpath, 'w', encoding='utf-8') as f:
         json.dump(nbdict, f, indent=2)
